@@ -1,0 +1,40 @@
+general:
+  seed: 42
+  save_dir: "artifacts"
+  model_dir: "artifacts/model"
+  joblib_path: "artifacts/Model.joblib"
+
+data:
+  userA_csv: "sample_datasets/userA_chats.csv"
+  userB_csv: "sample_datasets/userB_chats.csv"
+  context_turns: 6
+  max_length: 512
+
+model:
+  base_model_name: "distilgpt2"
+  bos_token: "<bos>"
+  eos_token: "<eos>"
+  a_token: "<A>"
+  b_token: "<B>"
+  sep_token: "<sep>"
+
+train:
+  epochs: 1
+  batch_size: 2
+  learning_rate: 5.0e-5
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  gradient_accumulation_steps: 1
+  logging_steps: 10
+  eval_steps: 20
+  save_steps: 20
+  fp16: false
+  num_proc: 1
+
+generate:
+  max_new_tokens: 64
+  do_sample: true
+  temperature: 0.9
+  top_k: 50
+  top_p: 0.95
+  repetition_penalty: 1.1
